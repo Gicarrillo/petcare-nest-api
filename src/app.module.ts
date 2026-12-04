@@ -5,6 +5,8 @@ import { AppService } from './app.service';
 import { CitasModule } from './citas/citas.module';
 import { TipoCitaModule } from './tipo_cita/tipo_citas.module';
 import { TipoModule } from './tipo/tipo.module';
+import { HistorialClinicoModule } from './historial_clinico/historial-clinico.module';
+import {MascotasModule} from "./mascotas/mascotas.module";
 
 process.loadEnvFile?.();
 
@@ -28,6 +30,8 @@ process.loadEnvFile?.();
     TipoModule,
     TipoCitaModule,
     CitasModule,
+    HistorialClinicoModule,
+    MascotasModule
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -5,6 +5,7 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { Mascota } from '../../mascotas/entities/mascotas.entity';
 import { TipoCita } from '../../tipo_cita/entities/tipo_cita.entity';
 
 export type EtapaCita =
@@ -22,6 +23,10 @@ export class Cita {
 
   @Column({ name: 'ID_MASCOTA', type: 'number' })
   id_mascota: number;
+
+  @ManyToOne(() => Mascota, { eager: false })
+  @JoinColumn({ name: 'ID_MASCOTA' })
+  mascota?: Mascota;
 
   @Column({ name: 'ID_VETERINARIO', type: 'number', nullable: true })
   id_veterinario: number | null;

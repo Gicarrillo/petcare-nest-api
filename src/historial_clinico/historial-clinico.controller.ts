@@ -10,7 +10,10 @@ export class HistorialClinicoController{
         return this.service.create(dto);
     }
     @Get()
-    findAll(@Query('id_cita', ParseIntPipe) id_cita?:number){
+    findAll(
+        @Query('id_cita', new ParseIntPipe({ optional: true }))
+        id_cita?: number,
+    ) {
         return this.service.findAll(id_cita);
     }
     @Get(':id')

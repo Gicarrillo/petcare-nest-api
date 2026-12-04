@@ -130,3 +130,96 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+
+
+
+
+# PetCare Link — API (NestJS)
+
+API REST del proyecto **PetCare Link** (gestión de citas, mascotas e historial clínico de una veterinaria), construida con [NestJS](https://nestjs.com/), TypeORM y **Oracle Cloud (Autonomous Database)**.
+
+## Requisitos previos
+
+- **Node.js** 20.19+ o 22.12+ para ejecutar la API (los paquetes de Nest son ESM y lo requieren). Para correr `npm test` se necesita **Node 24.9+** 
+- **npm** (incluido con Node.js)
+- Cliente de **VPN** instalado y credenciales de acceso (te las proporciona el administrador de la base de datos)
+- Usuario y contraseña de la base de datos
+
+## Instalación y ejecución
+
+### 1. Conectarse a la VPN
+
+La base de datos solo es accesible desde la red de la VPN, así que **conéctate antes de levantar la API**. Sin la VPN, la aplicación no podrá abrir la conexión con Oracle y fallará al iniciar.
+
+1. Abre tu cliente de VPN.
+2. Inicia sesión con tus credenciales y confirma que el estado sea **Conectado**.
+
+### 2. Clonar el repositorio
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd petcare-nest-api
+```
+
+### 3. Configurar el `.env`
+
+Copia el archivo de ejemplo y edítalo con tus datos:
+
+```bash
+# Linux / macOS
+cp .env.example .env
+
+# Windows (PowerShell)
+Copy-Item .env.example .env
+```
+
+| Variable | Descripción |
+| --- | --- |
+| `DB_USER` | Usuario de la base de datos |
+| `DB_PASSWORD` | Contraseña del usuario |
+| `DB_CONNECT_STRING` | Alias del servicio definido en el `tnsnames.ora` de tu wallet (por ejemplo, el alias `_high`) |
+| `TNS_ADMIN` | Ruta local a la carpeta del wallet |
+| `WALLET_PASSWORD` | Contraseña del wallet |
+| `PORT` | Puerto de la API (por defecto `3000`) |
+
+
+### 4. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 5. Ejecutar en modo desarrollo
+
+```bash
+npm run dev
+```
+
+Esto levanta la API con *watch mode* (se reinicia al guardar cambios). Cuando veas en consola que la aplicación inició, la API queda disponible en:
+
+```
+http://localhost:3000/api
+```
+
+## Endpoints principales
+
+Todas las rutas llevan el prefijo global `/api`.
+
+| Recurso | Ruta base |
+| --- | --- |
+| Citas | `/api/citas` |
+| Tipos de cita | `/api/tipo-cita` |
+| Tipos (de mascota) | `/api/tipo` |
+| Mascotas | `/api/mascotas` |
+| Historial clínico | `/api/historial-clinico` |
+
+## Otros comandos
+
+```bash
+npm run build        # compila el proyecto a /dist
+npm run start:prod   # ejecuta la versión compilada (requiere build previo)
+npm run test         # pruebas unitarias
+npm run test:e2e     # pruebas e2e
+npm run lint         # análisis estático con oxlint
+```
